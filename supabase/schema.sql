@@ -1387,7 +1387,7 @@ begin
   elsif p_type = 'shop_video' then
     select s.* into d from shop_videos v join shop_docs s on s.id = v.doc_id where v.id = p_id;
     if not found or not d.published then return false; end if;
-    if d.category not in ('Bài giảng lý thuyết và bài tập ứng dụng', 'Bài tập theo chương') then return false; end if;
+    if d.category not in ('Bài giảng lý thuyết và bài tập ứng dụng', 'Bài tập theo chương', 'Khóa Online 2025', 'Khóa Online 2026') then return false; end if;
     n := (regexp_match(coalesce(d.tag, ''), '^Buổi ([0-9]+)$'))[1]::int;
     return n is not null and n <= 2;
   end if;
@@ -1517,6 +1517,14 @@ begin
 end $$;
 revoke execute on function public.fulfill_order(text, int, text) from public, anon, authenticated;
 grant execute on function public.fulfill_order(text, int, text) to service_role;
+
+-- ---------------------------------------------------------------------
+-- 15. Hai mục bán mới: video lớp Online 2025, 2026 (mỗi buổi một tài liệu)
+-- ---------------------------------------------------------------------
+alter table shop_docs drop constraint if exists shop_docs_category_check;
+alter table shop_docs add constraint shop_docs_category_check check (category in (
+  'Bài giảng lý thuyết và bài tập ứng dụng', 'Bài tập theo chương', 'Các chuyên đề', 'Đề thi thử', 'Tài liệu khác',
+  'Khóa Online 2025', 'Khóa Online 2026'));
 
 -- ---------------------------------------------------------------------
 -- 8. Đặt thầy làm quản trị (chạy SAU khi thầy đã đăng nhập trang một lần):

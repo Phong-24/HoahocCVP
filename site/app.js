@@ -53,7 +53,8 @@
     { id: "canbang", cat: "Chuyên đề khác", tag: "Chuyên đề", title: "Cân bằng phản ứng oxi hóa – khử", pages: 18, acc: "ad" },
     { id: "dinhtinh", cat: "Chuyên đề khác", tag: "Chuyên đề", title: "Phản ứng định tính nhận biết amino acid", pages: 10, acc: "ad" }
   ];
-  var SHOP_CATS = ["Tất cả", "Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương", "Các chuyên đề", "Đề thi thử", "Tài liệu khác"];
+  var SHOP_CATS = ["Tất cả", "Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương", "Các chuyên đề", "Đề thi thử", "Tài liệu khác", "Khóa Online 2025", "Khóa Online 2026"];
+  var TRIAL_CATS = ["Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương", "Khóa Online 2025", "Khóa Online 2026"];
   var STUDENT_FREE = ["Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương"];
   var SHOP = [
     { id: "aminofull", dl: 1248, preview: "https://drive.google.com/file/d/MAU/view", cat: "Bài giảng lý thuyết và bài tập ứng dụng", tag: "Bài giảng · Lớp 12", title: "Amino acid và peptide – lý thuyết và bài tập ứng dụng", pages: 38, price: 59000, vids: ["Amino acid: tính axit–bazơ và pI", "Peptide: cấu tạo và thủy phân"] },
@@ -820,7 +821,7 @@
   }
   function lessonRange(a, b) { return b < a ? "không buổi nào" : a === b ? "buổi " + a : "buổi " + a + "–" + b; }
   /* Học thử: 2 buổi đầu của 2 mục bài giảng, chỉ video */
-  function trialDoc(d) { var n = docLesson(d); return STUDENT_FREE.indexOf(d.cat) >= 0 && n != null && n >= 1 && n <= 2; }
+  function trialDoc(d) { var n = docLesson(d); return TRIAL_CATS.indexOf(d.cat) >= 0 && n != null && n >= 1 && n <= 2; }
   function docLesson(d) { var m = /^Buổi\s+(\d+)$/.exec(d.tag || ""); return m ? +m[1] : null; }
   /* Vào giữa khóa: 2 mục bài giảng mở dần, mỗi tuần 1 buổi kể từ buổi được cấp; mua cả khóa thì mở hết */
   function dripMax() { var w = st.win; if (!w || w.from <= 1) return null; return w.from + Math.floor((Date.now() - w.since.getTime()) / 604800000); }
