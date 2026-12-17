@@ -53,7 +53,7 @@
     { id: "canbang", cat: "Chuyên đề khác", tag: "Chuyên đề", title: "Cân bằng phản ứng oxi hóa – khử", pages: 18, acc: "ad" },
     { id: "dinhtinh", cat: "Chuyên đề khác", tag: "Chuyên đề", title: "Phản ứng định tính nhận biết amino acid", pages: 10, acc: "ad" }
   ];
-  var SHOP_CATS = ["Tất cả", "Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương", "Các chuyên đề", "Đề thi thử", "Tài liệu khác", "Khóa Online 2025", "Khóa Online 2026"];
+  var SHOP_CATS = ["Tất cả", "Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương", "Các chuyên đề", "Đề thi thử", "Tài liệu khác"];
   var TRIAL_CATS = ["Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương", "Khóa Online 2025", "Khóa Online 2026"];
   var STUDENT_FREE = ["Bài giảng lý thuyết và bài tập ứng dụng", "Bài tập theo chương"];
   var SHOP = [
